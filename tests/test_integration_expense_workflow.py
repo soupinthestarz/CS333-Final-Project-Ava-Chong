@@ -29,7 +29,7 @@ class ExpenseWorkflowIntegrationTests(unittest.TestCase):
         self.assertEqual(self.manager.list_expenses()[0].date, "2026-12-02")
 
     def test_bad_input_does_not_create_or_change_data(self):
-        with self.assertRaises(ValueError): self.manager.add_expense("", 2, "today")
+        with self.assertRaises(ValueError): self.manager.add_expense("", 2, "2026-12-08")
         self.assertEqual(self.path.exists(), False)
 
     def test_empty_file_loads_as_empty_tracker(self):
@@ -41,3 +41,17 @@ class ExpenseWorkflowIntegrationTests(unittest.TestCase):
         self.path.parent.mkdir(parents=True)
         self.path.write_text("not json", encoding="utf-8")
         with self.assertRaises(ValueError): ExpenseManager(ExpenseRepository(self.path))
+
+    def test_remove_expense_updates_saved_file(self):
+        self.manager.add_expense("Coffee", 3.5, "2026-12-01")
+        self.manager.add_expense("Lunch", 10, "2026-12-01")
+        self.manager.remove_expense(1)
+        reloaded = ExpenseManager(ExpenseRepository(self.path))
+        self.assertEqual(len(reloaded.list_expenses()), 1)
+        self.assertEqual(reloaded.list_expenses()[0].description, "Lunch")
+
+    def test_remove_bad_number_leaves_file_unchanged(self):
+        self.manager.add_expense("Coffee", 3.5, "2026-12-01")
+        with self.assertRaises(ValueError):
+            self.manager.remove_expense(2)
+        self.assertEqual(len(ExpenseManager(ExpenseRepository(self.path)).list_expenses()), 1)

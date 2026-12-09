@@ -1,6 +1,9 @@
 # Expense record and its validation rules.
 
 
+from datetime import date as Date
+
+
 class Expense:
     def __init__(self, description, amount, date):
         description = str(description).strip()
@@ -15,6 +18,12 @@ class Expense:
             raise ValueError("Amount must be greater than zero.")
         if not date:
             raise ValueError("Date cannot be empty.")
+        try:
+            parsed_date = Date.fromisoformat(date)
+        except ValueError as exc:
+            raise ValueError("Date must be a valid date in YYYY-MM-DD format.") from exc
+        if parsed_date.isoformat() != date:
+            raise ValueError("Date must be in YYYY-MM-DD format.")
         self.description = description
         self.amount = round(amount, 2)
         self.date = date

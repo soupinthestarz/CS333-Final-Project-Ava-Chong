@@ -18,11 +18,11 @@ class ExpenseRepositoryTests(unittest.TestCase):
     def test_missing_file_returns_empty_list(self): self.assertEqual(self.repository.load(), [])
 
     def test_save_creates_parent_and_file(self):
-        self.repository.save([Expense("Tea", 2, "today")])
+        self.repository.save([Expense("Tea", 2, "2026-12-08")])
         self.assertTrue(self.path.exists())
 
     def test_saved_records_load_as_expenses(self):
-        self.repository.save([Expense("Tea", 2, "today")])
+        self.repository.save([Expense("Tea", 2, "2026-12-08")])
         self.assertEqual(self.repository.load()[0].description, "Tea")
 
     def test_malformed_json_raises_value_error(self):
