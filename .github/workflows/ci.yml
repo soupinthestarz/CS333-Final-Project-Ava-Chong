@@ -44,8 +44,7 @@ jobs:
           name: ExpenseTracker-windows
           path: packaged-app
       - name: Deploy executable to this Windows computer
-        shell: powershell
+        shell: cmd
         run: |
-          $installPath = 'C:\ExpenseTracker'
-          New-Item -ItemType Directory -Path $installPath -Force | Out-Null
-          Copy-Item -Path 'packaged-app\ExpenseTracker.exe' -Destination (Join-Path $installPath 'ExpenseTracker.exe') -Force
+          if not exist "C:\ExpenseTracker" mkdir "C:\ExpenseTracker"
+          copy /Y "packaged-app\ExpenseTracker.exe" "C:\ExpenseTracker\ExpenseTracker.exe"
