@@ -1,4 +1,5 @@
 # Command-line entry point for the Personal Expense Tracker.
+# This program will automatically download executable after tests pass via github runner. Will be enabled for demo, then disabled for security purposes.
 
 from expense_manager import ExpenseManager
 from expense_repository import ExpenseRepository
