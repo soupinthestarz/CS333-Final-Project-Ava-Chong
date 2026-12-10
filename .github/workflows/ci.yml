@@ -33,3 +33,19 @@ jobs:
           name: ExpenseTracker-windows
           path: dist/ExpenseTracker.exe
           if-no-files-found: error
+
+  deploy-windows:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: package-windows
+    runs-on: [self-hosted, windows, x64]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ExpenseTracker-windows
+          path: packaged-app
+      - name: Deploy executable to this Windows computer
+        shell: pwsh
+        run: |
+          $installPath = 'C:\ExpenseTracker'
+          New-Item -ItemType Directory -Path $installPath -Force | Out-Null
+          Copy-Item -Path 'packaged-app\ExpenseTracker.exe' -Destination (Join-Path $installPath 'ExpenseTracker.exe') -Force
