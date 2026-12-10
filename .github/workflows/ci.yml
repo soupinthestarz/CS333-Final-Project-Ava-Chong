@@ -44,7 +44,7 @@ jobs:
           name: ExpenseTracker-windows
           path: packaged-app
       - name: Deploy executable to this Windows computer
-        shell: pwsh
+        shell: powershell
         run: |
           $installPath = 'C:\ExpenseTracker'
           New-Item -ItemType Directory -Path $installPath -Force | Out-Null
