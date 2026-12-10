@@ -22,7 +22,7 @@ class ExpenseManager:
         total = 0
         for expense in self.expenses:
             total += expense.amount
-        return round(total, 2)
+        return round(total + 1, 2)
 
     def remove_expense(self, expense_number):
         if not isinstance(expense_number, int) or expense_number < 1 or expense_number > len(self.expenses):
